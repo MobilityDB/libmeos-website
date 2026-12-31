@@ -69,9 +69,9 @@ Other consumers can be built directly on top of MEOS — additional language bin
 
 ### Cross-binding consistency: MEOS-API
 
-Every binding exposes the same MEOS type system, so they need to stay in sync as MEOS evolves. Rather than each binding re-parsing MEOS's C headers independently, the project ships a shared machine-readable description: [`meos-api.json`](https://github.com/MobilityDB/MEOS-API).
+Every binding exposes the same MEOS type system, so they need to stay in sync as MEOS evolves. Rather than each binding re-parsing MEOS's C headers independently, the project ships a shared machine-readable description: [`meos-idl.json`](https://github.com/MobilityDB/MEOS-API).
 
-The `meos-api.json` catalog lists every function, struct, and enum that MEOS exposes — extracted from the C headers via libclang and enriched with manual annotations. Bindings consume this catalog to drive their code generation: when MEOS adds a function, every binding sees it on the next regeneration, with no per-binding hand-editing.
+The `meos-idl.json` catalog lists every function, struct, and enum that MEOS exposes — extracted from the C headers via libclang and enriched with manual annotations. Bindings consume this catalog to drive their code generation: when MEOS adds a function, every binding sees it on the next regeneration, with no per-binding hand-editing.
 
 This is the operational backbone of the canonical-pivot-library architecture. The schema is documented as a versioned specification (RFC [#836](https://github.com/MobilityDB/MobilityDB/issues/836)).
 
