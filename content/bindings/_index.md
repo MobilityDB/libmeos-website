@@ -20,6 +20,7 @@ flowchart TB
   go["GoMEOS<br/>(Go)"]
   net["MEOS.NET<br/>(.NET / C#)"]
   js["MEOS.js<br/>(JavaScript)"]
+  jl["MEOS.jl<br/>(Julia)"]
 
   api --> pg
   api --> duck
@@ -31,6 +32,7 @@ flowchart TB
   go --> meos
   net --> meos
   js --> meos
+  jl --> meos
 ```
 
 The C library is the source of truth for type semantics, encoding, and behaviour. Each binding is a language- or system-specific surface over the same underlying types — values written from one binding are readable from any other via the shared [encoding formats](/movingfeaturesformats/).
@@ -58,6 +60,7 @@ These bindings expose MEOS to general-purpose programming languages. Use them wh
 * **[Go → GoMEOS](gomeos/)**
 * **[.NET / C# → MEOS.NET](meosnet/)**
 * **[JavaScript → MEOS.js](meosjs/)**
+* **[Julia → MEOS.jl](meosjl/)**
 
 ## Choosing a binding
 
@@ -72,6 +75,7 @@ These bindings expose MEOS to general-purpose programming languages. Use them wh
 | build a Go service | GoMEOS |
 | build a .NET / Unity / desktop application | MEOS.NET |
 | target the browser or Node.js | MEOS.js |
+| analyse trajectories in Julia | MEOS.jl |
 
 Bindings can be combined. A typical setup might use MobilityDB to store and query trajectories, PyMEOS to analyse them in a Jupyter notebook, and MEOS.js to visualise results in the browser. All three exchange data using MEOS's [encoding formats](/movingfeaturesformats/).
 
