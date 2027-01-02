@@ -33,8 +33,9 @@ MEOS exposes its type system through bindings tailored to each host environment.
 | Go | [GoMEOS](https://github.com/MobilityDB/GoMEOS) |
 | .NET | [MEOS.NET](https://github.com/MobilityDB/MEOS.NET) |
 | JavaScript | [MEOS.js](https://github.com/MobilityDB/MEOS.js) |
+| Julia | [MEOS.jl](https://github.com/MobilityDB/MEOS.jl) |
 
-Each surface exposes the same MEOS type system using the conventions of its host environment: SQL functions in PostgreSQL/DuckDB, REST endpoints in MobilityAPI, idiomatic classes in PyMEOS / JMEOS / meos-rs / GoMEOS / MEOS.NET / MEOS.js. The C library is the source of truth for type semantics, encoding, and behaviour.
+Each surface exposes the same MEOS type system using the conventions of its host environment: SQL functions in PostgreSQL/DuckDB, REST endpoints in MobilityAPI, idiomatic classes in PyMEOS / JMEOS / meos-rs / GoMEOS / MEOS.NET / MEOS.js, methods in MEOS.jl. The C library is the source of truth for type semantics, encoding, and behaviour.
 
 ## Architecture
 
@@ -50,6 +51,7 @@ flowchart TB
   go["GoMEOS<br/>(Go)"]
   net["MEOS.NET<br/>(.NET / C#)"]
   js["MEOS.js<br/>(JavaScript)"]
+  jl["MEOS.jl<br/>(Julia)"]
 
   api --> pg
   api --> duck
@@ -61,6 +63,7 @@ flowchart TB
   go --> meos
   net --> meos
   js --> meos
+  jl --> meos
 ```
 
 The diagram shows three layers above MEOS: the SQL layers (MobilityDB and MobilityDuck) that expose MEOS as first-class database types; the HTTP layer (MobilityAPI) that fronts those SQL layers with an OGC-conforming REST surface; and the language bindings that consume MEOS in-process from application code. All three layers share the C library as their common substrate.

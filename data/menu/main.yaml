@@ -20,6 +20,12 @@ main:
         ref: "/bindings/gomeos"
       - name: Rust
         ref: "/bindings/rustmeos"
+      - name: .NET
+        ref: "/bindings/meosnet"
+      - name: JavaScript
+        ref: "/bindings/meosjs"
+      - name: Julia
+        ref: "/bindings/meosjl"
   - name: Documentation
     # ref: "/documentation"
     sub:
